@@ -1,0 +1,14 @@
+{
+  "name": "tabray",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  },
+  "description": "TabRay - V2Ray/Xray configs for Chrome only",
+  "license": "MIT"
+}

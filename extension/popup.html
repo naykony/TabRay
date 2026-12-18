@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>TabRay</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.8-1.4-1.8-3.1-2.1.8a7.5 7.5 0 0 0-2.6-1.5L14.3 3h-3.6l-.4 2.3a7.5 7.5 0 0 0-2.6 1.5l-2.1-.8-1.8 3.1 1.8 1.4a7.6 7.6 0 0 0 0 3l-1.8 1.4 1.8 3.1 2.1-.8a7.5 7.5 0 0 0 2.6 1.5l.4 2.3h3.6l.4-2.3a7.5 7.5 0 0 0 2.6-1.5l2.1.8 1.8-3.1-1.8-1.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0M12 13l4-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3L20 15.5M20 20v-4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 5.5v-1a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.6 5.2 3.6 8.5s-1.100 6.100-3.600 8.500c-2.500-2.400-3.600-5.200-3.600-8.500S9.500 5.900 12 3.500Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.500l7 2.600v5.400c0 4.300-2.800 7.600-7 9-4.200-1.400-7-4.700-7-9V6.100l7-2.600Z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/><path d="M8.800 12l2.300 2.300 4.200-4.600" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="15.500" rx="2.500" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M9.500 5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.900"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== main ===================== -->
+<main id="view-main" class="view">
+  <header class="top">
+    <div class="brand"><img src="icons/on-48.png" alt=""><span>TabRay</span></div>
+    <div class="top-actions">
+      <button id="btn-lang" class="chip-btn" title="Language">EN</button>
+      <button id="btn-settings" class="icon-btn" data-i18n-title="settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="hero" id="hero" data-status="off">
+    <button id="power" class="power" aria-label="connect">
+      <span class="ring"></span>
+      <svg><use href="#i-power"/></svg>
+    </button>
+    <div class="hero-info">
+      <div class="status" id="status-text"></div>
+      <div class="active-name" id="active-name"></div>
+      <div class="meta">
+        <span id="ip"></span>
+        <span id="timer" class="ltr"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="site" id="site">
+    <div class="site-icon" id="site-icon"><svg><use href="#i-globe"/></svg></div>
+    <div class="site-text">
+      <div class="site-host ltr" id="site-host"></div>
+      <div class="site-sub" id="site-sub"></div>
+    </div>
+    <label class="switch"><input type="checkbox" id="site-toggle"><span></span></label>
+  </section>
+
+  <section class="list-head">
+    <div class="list-title"><span data-i18n="configs"></span> <span id="count" class="count"></span></div>
+    <div class="tools">
+      <button class="icon-btn" id="btn-ping" data-i18n-title="pingAll"><svg><use href="#i-pulse"/></svg></button>
+      <button class="icon-btn" id="btn-real" data-i18n-title="realAll"><svg><use href="#i-gauge"/></svg></button>
+      <button class="icon-btn" id="btn-sort" data-i18n-title="sortPing"><svg><use href="#i-sort"/></svg></button>
+      <button class="icon-btn" id="btn-subs" data-i18n-title="updateSubs"><svg><use href="#i-refresh"/></svg></button>
+      <button class="icon-btn accent" id="btn-add" data-i18n-title="add"><svg><use href="#i-plus"/></svg></button>
+    </div>
+  </section>
+  <input id="filter" class="filter" type="search" data-i18n-ph="search" hidden>
+
+  <section class="list" id="list"></section>
+</main>
+
+<!-- ===================== add ===================== -->
+<main id="view-add" class="view" hidden>
+  <header class="top">
+    <button class="icon-btn back" data-back><svg><use href="#i-back"/></svg></button>
+    <div class="title" data-i18n="addTitle"></div>
+    <span></span>
+  </header>
+  <div class="scroll pad">
+    <h3 data-i18n="pasteTitle"></h3>
+    <p class="hint" data-i18n="pasteHint"></p>
+    <textarea id="add-text" class="ltr" spellcheck="false" placeholder="vless://…&#10;vmess://…&#10;trojan://…&#10;ss://…"></textarea>
+    <div class="row">
+      <button class="btn ghost" id="add-clip"><svg><use href="#i-clip"/></svg><span data-i18n="fromClipboard"></span></button>
+      <button class="btn primary" id="add-import" data-i18n="import"></button>
+    </div>
+
+    <h3 data-i18n="subTitle"></h3>
+    <p class="hint" data-i18n="subHint"></p>
+    <input id="sub-url" class="ltr" type="url" placeholder="https://…" spellcheck="false">
+    <input id="sub-name" type="text" data-i18n-ph="subName">
+    <div class="row">
+      <button class="btn primary" id="sub-add" data-i18n="addSub"></button>
+    </div>
+    <div id="add-msg" class="msg" hidden></div>
+  </div>
+</main>
+
+<!-- ===================== settings ===================== -->
+<main id="view-settings" class="view" hidden>
+  <header class="top">
+    <button class="icon-btn back" data-back><svg><use href="#i-back"/></svg></button>
+    <div class="title" data-i18n="settings"></div>
+    <span></span>
+  </header>
+  <div class="scroll pad">
+    <h3 data-i18n="routing"></h3>
+    <div class="seg" id="mode">
+      <button data-mode="all" data-i18n="modeAll"></button>
+      <button data-mode="only" data-i18n="modeOnly"></button>
+    </div>
+    <p class="hint" id="list-hint"></p>
+    <textarea id="domains" class="ltr small" spellcheck="false" placeholder="example.com&#10;bank.ir"></textarea>
+    <div class="row"><button class="btn ghost" id="domains-save" data-i18n="saveList"></button></div>
+
+    <h3 data-i18n="protection"></h3>
+    <label class="opt"><div><b data-i18n="optWebrtc"></b><small data-i18n="optWebrtcD"></small></div><span class="switch"><input type="checkbox" data-set="webrtc"><span></span></span></label>
+    <label class="opt"><div><b data-i18n="optKill"></b><small data-i18n="optKillD"></small></div><span class="switch"><input type="checkbox" data-set="killSwitch"><span></span></span></label>
+    <label class="opt"><div><b data-i18n="optLan"></b><small data-i18n="optLanD"></small></div><span class="switch"><input type="checkbox" data-set="bypassLan"><span></span></span></label>
+
+    <h3 data-i18n="connection"></h3>
+    <label class="opt"><div><b data-i18n="optAuto"></b><small data-i18n="optAutoD"></small></div><span class="switch"><input type="checkbox" data-set="autoConnect"><span></span></span></label>
+    <label class="opt"><div><b data-i18n="optFrag"></b><small data-i18n="optFragD"></small></div><span class="switch"><input type="checkbox" data-set="fragment"><span></span></span></label>
+    <label class="opt"><div><b data-i18n="optMux"></b><small data-i18n="optMuxD"></small></div><span class="switch"><input type="checkbox" data-set="mux"><span></span></span></label>
+    <label class="opt"><div><b data-i18n="optPort"></b><small data-i18n="optPortD"></small></div><input id="port" class="ltr num" type="number" min="1024" max="65535"></label>
+    <label class="opt col"><div><b data-i18n="optTestUrl"></b></div><input id="test-url" class="ltr" type="url" spellcheck="false"></label>
+
+    <h3 data-i18n="core"></h3>
+    <div class="kv"><span data-i18n="helper"></span><b id="host-ver" class="ltr"></b></div>
+    <div class="kv"><span>Xray-core</span><b id="xray-ver" class="ltr"></b></div>
+    <div class="row">
+      <button class="btn ghost" id="host-check" data-i18n="recheck"></button>
+      <button class="btn ghost" id="show-logs" data-i18n="logs"></button>
+      <button class="btn ghost" id="show-setup" data-i18n="setupGuide"></button>
+    </div>
+    <pre id="logs" class="logs ltr" hidden></pre>
+
+    <h3 data-i18n="data"></h3>
+    <div class="row"><button class="btn danger" id="remove-all" data-i18n="removeAll"></button></div>
+    <p class="about ltr">TabRay v<span id="ver"></span></p>
+  </div>
+</main>
+
+<!-- ===================== setup guide ===================== -->
+<main id="view-setup" class="view" hidden>
+  <header class="top">
+    <button class="icon-btn back" data-back><svg><use href="#i-back"/></svg></button>
+    <div class="title" data-i18n="setupGuide"></div>
+    <span></span>
+  </header>
+  <div class="scroll pad">
+    <p class="lead" data-i18n="setupLead"></p>
+    <ol class="steps">
+      <li><b data-i18n="setup1"></b><small data-i18n="setup1D"></small></li>
+      <li><b data-i18n="setup2"></b><small data-i18n="setup2D"></small></li>
+      <li><b data-i18n="setup3"></b><small data-i18n="setup3D"></small></li>
+    </ol>
+    <div class="row"><button class="btn primary" id="setup-check" data-i18n="recheck"></button></div>
+    <div id="setup-msg" class="msg" hidden></div>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+dist/
+node_modules/
+*.pem
+*.exe
+host/tabray-host
+tests/mockxray/mockxray
+.DS_Store
