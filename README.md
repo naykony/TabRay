@@ -1,70 +1,120 @@
+<div align="center">
+
+<img src="extension/icons/on-128.png" width="96" alt="TabRay">
+
 # TabRay
+
+**V2Ray / Xray فقط برای کروم — با کلید خاموش/روشن برای هر سایت**
+
+V2Ray / Xray for Chrome only, with a per-site switch
+
+[![CI](https://github.com/naykony/TabRay/actions/workflows/ci.yml/badge.svg)](https://github.com/naykony/TabRay/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2bd391.svg)](LICENSE)
+![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-5b8cff.svg)
+![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-8c95a5.svg)
+
+[فارسی](#فارسی) · [English](#english)
+
+<img src="docs/screenshot-main.png" width="270" alt="صفحه‌ی اصلی"> <img src="docs/screenshot-settings.png" width="270" alt="تنظیمات"> <img src="docs/screenshot-english.png" width="270" alt="English UI">
+
+<sub>تصاویر با داده‌ی نمونه گرفته شده‌اند · Screenshots use sample data</sub>
+
+</div>
+
+---
 
 <div dir="rtl">
 
-**TabRay** یک اکستنشن کروم است که کانفیگ‌های V2Ray / Xray (یعنی VLESS، VMess، Trojan و Shadowsocks) را می‌گیرد و **فقط کروم** را از آن‌ها رد می‌کند. بقیه‌ی برنامه‌های سیستم دست‌نخورده می‌مانند.
+## فارسی
 
-<img src="docs/screenshot-main.png" width="300" alt="TabRay"> <img src="docs/screenshot-settings.png" width="300" alt="تنظیمات">
+TabRay کانفیگ‌های VLESS، VMess، Trojan و Shadowsocks را می‌گیرد و **فقط کروم** را از آن‌ها رد می‌کند. تلگرام، بازی، دانلود منیجر و بقیه‌ی برنامه‌های سیستم دست‌نخورده می‌مانند. برای هر سایتی که نمی‌خواهید از VPN رد شود (بانک، سایت‌های داخلی) یک کلید روی همان تب دارید.
 
-## امکانات
+### ✨ امکانات
 
-- افزودن کانفیگ با لینک (`vless://`، `vmess://`، `trojan://`، `ss://`)، چند لینک با هم، متن base64، کانفیگ JSON کامل Xray و **لینک اشتراک** (Subscription)
-- پشتیبانی از TCP، WebSocket، gRPC، HTTPUpgrade، XHTTP، mKCP و امنیت TLS و **Reality** (با flow و fingerprint)
-- **خاموش کردن VPN برای هر سایت** از روی همان تب، با یک کلید؛ یا برعکس: «فقط این سایت‌ها از VPN رد شوند»
-- **پینگ TCP** و **تست واقعی** (درخواست HTTPS از داخل خود تونل) برای یک یا همه‌ی کانفیگ‌ها، و مرتب‌سازی بر اساس پینگ
-- **جلوگیری از نشت IP**: محافظت WebRTC، DNS از داخل تونل، و Kill Switch
-- نمایش IP خروجی و کشور، زمان اتصال، لاگ Xray
-- اتصال دوباره‌ی خودکار، Fragment، Mux
-- رابط فارسی و انگلیسی، تم تیره و روشن
+| | |
+|---|---|
+| 🔗 **همه‌جور کانفیگ** | لینک `vless://` `vmess://` `trojan://` `ss://`، چند لینک با هم، متن base64، JSON کامل Xray و لینک اشتراک |
+| 🧩 **ترنسپورت‌ها** | TCP، WebSocket، gRPC، HTTPUpgrade، XHTTP، mKCP با TLS یا Reality |
+| 🎯 **کلید هر سایت** | VPN را برای سایتِ تب فعلی خاموش یا روشن کنید؛ یا حالت «فقط این سایت‌ها» |
+| ⚡ **پینگ و تست واقعی** | پینگ TCP و تست تأخیر واقعی از داخل تونل، برای یک یا همه‌ی کانفیگ‌ها، با مرتب‌سازی |
+| 🛡️ **ضد نشت IP** | محافظت WebRTC، DNS از داخل تونل، Kill Switch |
+| 🔄 **پایدار** | اتصال دوباره‌ی خودکار، Fragment، Mux |
+| 🌍 **رابط** | فارسی و انگلیسی، تم تیره و روشن، نمایش IP خروجی و زمان اتصال |
 
-## چطور کار می‌کند
+### 🚀 نصب در سه قدم
 
-اکستنشن کروم اجازه‌ی باز کردن سوکت خام ندارد، پس خودش نمی‌تواند پروتکل‌های V2Ray را اجرا کند. برای همین TabRay دو بخش دارد:
+**۱. دانلود.** از صفحه‌ی [Releases](../../releases) فایل سیستم خودتان را بگیرید و از حالت فشرده خارج کنید.
 
-1. **اکستنشن** (پوشه‌ی `extension`): رابط کاربری، خواندن کانفیگ‌ها، تنظیم پروکسی کروم.
-2. **برنامه‌ی کمکی** (`tabray-host`): یک فایل اجرایی کوچک که کروم خودش آن را اجرا می‌کند (Native Messaging). این برنامه Xray-core را روی یک پورت SOCKS5 محلی (`127.0.0.1`) بالا می‌آورد و پینگ می‌گیرد. با بسته شدن کروم، Xray هم بسته می‌شود.
+| سیستم | فایل |
+|---|---|
+| ویندوز | `TabRay-windows-amd64.zip` |
+| مک (اپل سیلیکون) | `TabRay-darwin-arm64.zip` |
+| مک (اینتل) | `TabRay-darwin-amd64.zip` |
+| لینوکس | `TabRay-linux-amd64.zip` |
 
-چون پروکسی فقط داخل کروم تنظیم می‌شود، هیچ برنامه‌ی دیگری از VPN رد نمی‌شود.
+**۲. برنامه‌ی کمکی.** در ویندوز روی `install.bat` دوبار کلیک کنید؛ در مک و لینوکس `./install.sh` را در ترمینال اجرا کنید. به دسترسی ادمین نیاز ندارد.
 
-## نصب
+> نصب‌کننده Xray-core را از [صفحه‌ی رسمی‌اش](https://github.com/XTLS/Xray-core/releases) دانلود می‌کند. اگر دانلود نشد، فایل zip هسته (مثلاً `Xray-windows-64.zip`) را کنار نصب‌کننده بگذارید و دوباره اجرا کنید.
 
-1. از صفحه‌ی [Releases](../../releases) فایل مربوط به سیستم خودتان را بگیرید و از حالت فشرده خارج کنید:
-   - ویندوز: `TabRay-windows-amd64.zip`
-   - مک: `TabRay-darwin-arm64.zip` (اپل سیلیکون) یا `TabRay-darwin-amd64.zip` (اینتل)
-   - لینوکس: `TabRay-linux-amd64.zip`
-2. **برنامه‌ی کمکی را نصب کنید:**
-   - ویندوز: روی `install.bat` دوبار کلیک کنید.
-   - مک و لینوکس: در ترمینال `./install.sh` را اجرا کنید.
+**۳. اکستنشن.** به `chrome://extensions` بروید، **Developer mode** را روشن کنید، **Load unpacked** را بزنید و پوشه‌ی `extension` را انتخاب کنید.
 
-   نصب‌کننده Xray-core را از [صفحه‌ی رسمی آن در GitHub](https://github.com/XTLS/Xray-core/releases) دانلود می‌کند. اگر دانلود نشد، فایل zip هسته (مثلاً `Xray-windows-64.zip`) را خودتان بگیرید، کنار نصب‌کننده بگذارید و دوباره اجرا کنید.
-3. **اکستنشن را به کروم اضافه کنید:** به `chrome://extensions` بروید، «Developer mode» را روشن کنید، «Load unpacked» را بزنید و پوشه‌ی `extension` را انتخاب کنید.
-4. روی آیکون TabRay بزنید، با دکمه‌ی + کانفیگ اضافه کنید و دکمه‌ی اتصال را بزنید.
+حالا روی آیکون TabRay بزنید، با **+** کانفیگ اضافه کنید و دکمه‌ی اتصال را بزنید.
 
-نصب به دسترسی ادمین نیاز ندارد؛ همه‌چیز در پوشه‌ی کاربر نصب می‌شود (ویندوز: `%AppData%\TabRay`). برای حذف، `uninstall.bat` یا `./uninstall.sh` را اجرا کنید.
+<div align="center"><img src="docs/screenshot-add.png" width="270" alt="افزودن کانفیگ"></div>
 
-## خاموش کردن VPN برای یک سایت
+### 🧠 چطور کار می‌کند
 
-سایت را باز کنید، روی آیکون TabRay بزنید و کلید کنار نام سایت را خاموش کنید. تب خودش دوباره بارگذاری می‌شود و روی آیکون نشان `OFF` می‌آید.
+اکستنشن کروم اجازه‌ی باز کردن سوکت خام ندارد و خودش نمی‌تواند پروتکل‌های V2Ray را اجرا کند. برای همین TabRay دو بخش دارد:
 
-**یک نکته‌ی مهم:** کروم اجازه نمی‌دهد پروکسی برای هر تب جدا تنظیم شود؛ قاعده‌ها بر اساس **دامنه** هستند. یعنی اگر `example.com` را خاموش کنید، در همه‌ی تب‌ها مستقیم باز می‌شود، و اگر همان صفحه از دامنه‌ی دیگری (مثلاً یک CDN) چیزی بگیرد، آن درخواست همچنان از VPN رد می‌شود.
+</div>
 
-## جلوگیری از نشت IP
+```mermaid
+flowchart LR
+    A[اکستنشن TabRay] -- Native Messaging --> B[tabray-host]
+    B -- اجرا و کنترل --> C[Xray-core]
+    D[تب‌های کروم] -- "PAC → SOCKS5 127.0.0.1" --> C
+    C -- تونل --> E[(سرور شما)]
+    D -. سایت‌های خاموش‌شده .-> F[(اینترنت مستقیم)]
+```
+
+<div dir="rtl">
+
+- **اکستنشن** کانفیگ‌ها را می‌خواند و پروکسی کروم را تنظیم می‌کند.
+- **برنامه‌ی کمکی** (`tabray-host`) را خود کروم اجرا می‌کند. این برنامه Xray-core را روی یک پورت محلی بالا می‌آورد و پینگ می‌گیرد. با بسته شدن کروم، Xray هم بسته می‌شود.
+
+### 🎯 خاموش کردن VPN برای یک سایت
+
+سایت را باز کنید، روی آیکون TabRay بزنید و کلید کنار نام سایت را خاموش کنید. تب دوباره بارگذاری می‌شود و روی آیکون نشان `OFF` می‌آید.
+
+> **نکته:** کروم پروکسی جدا برای هر تب ندارد؛ قاعده‌ها بر اساس **دامنه** هستند. اگر `example.com` را خاموش کنید، در همه‌ی تب‌ها مستقیم باز می‌شود، و درخواست‌هایی که همان صفحه به دامنه‌های دیگر (مثلاً CDN) می‌فرستد همچنان از VPN رد می‌شوند.
+
+### 🛡️ جلوگیری از نشت IP
 
 | مسیر نشت | کاری که TabRay می‌کند |
 |---|---|
 | WebRTC | سیاست `disable_non_proxied_udp`؛ WebRTC اجازه‌ی UDP مستقیم ندارد |
-| DNS | نام سایت‌ها حل‌نشده به SOCKS5 داده می‌شود و سرور آن‌ها را حل می‌کند؛ پیش‌بارگذاری DNS کروم هم خاموش می‌شود |
-| قطع شدن تونل | قاعده‌ی پروکسی هیچ مسیر مستقیمِ جایگزینی ندارد؛ اگر Xray بیفتد، سایت‌ها باز نمی‌شوند تا اتصال برگردد (Kill Switch) |
-| شروع کروم | تا وقتی تونل بالا نیامده، قاعده‌ی قبلی سر جایش است و ترافیک مسدود می‌ماند |
+| DNS | نام سایت‌ها حل‌نشده به SOCKS5 داده می‌شود و سرور آن‌ها را حل می‌کند |
+| قطع شدن تونل | قاعده‌ی پروکسی مسیر مستقیمِ جایگزین ندارد؛ اگر Xray بیفتد سایت‌ها باز نمی‌شوند تا اتصال برگردد |
+| شروع کروم | تا وقتی تونل بالا نیامده، ترافیک مسدود می‌ماند |
 
-چیزهایی که بهتر است بدانید:
+محدودیت‌ها:
 
-- سایت‌هایی که خودتان VPN را برایشان خاموش کرده‌اید، IP واقعی شما را می‌بینند (هدف همین است).
-- پورت SOCKS محلی رمز ندارد؛ هر برنامه‌ای روی همین کامپیوتر می‌تواند به آن وصل شود (مثل بقیه‌ی کلاینت‌های V2Ray).
+- سایت‌هایی که خودتان VPN را برایشان خاموش کرده‌اید، IP واقعی شما را می‌بینند.
+- پورت SOCKS محلی رمز ندارد؛ برنامه‌های دیگرِ همین کامپیوتر هم می‌توانند به آن وصل شوند.
 - آدرس خودِ سرور کانفیگ با DNS سیستم شما حل می‌شود.
-- اگر اکستنشن دیگری پروکسی کروم را کنترل کند، TabRay خطا می‌دهد و وصل نمی‌شود.
+- اگر اکستنشن دیگری پروکسی کروم را کنترل کند، TabRay وصل نمی‌شود و خطا می‌دهد.
 
-## ساخت از سورس
+### ❓ پرسش‌های رایج
+
+**چرا فقط اکستنشن کافی نیست؟** چون کروم به اکستنشن‌ها اجازه‌ی اتصال TCP خام نمی‌دهد. برنامه‌ی کمکی همین یک کار را انجام می‌دهد.
+
+**«برنامه‌ی کمکی نصب نیست» می‌بینم.** نصب‌کننده را اجرا کنید، بعد کروم را کامل ببندید و باز کنید. در تنظیمات اکستنشن «بررسی دوباره» را بزنید.
+
+**وصل نمی‌شود.** در تنظیمات «لاگ Xray» را ببینید؛ خطای هسته همان‌جا می‌آید. «تست واقعی» هم نشان می‌دهد کانفیگ اصلاً کار می‌کند یا نه.
+
+**حذف.** `uninstall.bat` یا `./uninstall.sh` را اجرا کنید و اکستنشن را از `chrome://extensions` بردارید.
+
+### 🛠️ ساخت از سورس
 
 به Go 1.22 یا بالاتر نیاز دارید.
 
@@ -73,50 +123,68 @@
 ```sh
 ./scripts/build.sh        # dist/TabRay-<os>-<arch>.zip for every platform
 npm test                  # parser, config builder and PAC tests
-```
 
-<div dir="rtl">
-
-تست کامل داخل کروم واقعی (با یک Xray آزمایشی که در `tests/mockxray` است):
-
-</div>
-
-```sh
+# full test in a real Chrome, with the stand-in Xray from tests/mockxray
 mkdir -p /tmp/tb
 (cd host && go build -o /tmp/tb/tabray-host .)
 (cd tests/mockxray && go build -o /tmp/tb/xray .)
 python3 tests/host_test.py /tmp/tb/tabray-host
-npm i puppeteer-core && node tests/e2e.mjs /tmp/tb
+npm i && node tests/e2e.mjs /tmp/tb
 ```
 
 ---
 
 ## English
 
-TabRay is a Chrome extension that runs V2Ray / Xray configs (VLESS, VMess, Trojan, Shadowsocks) for **Chrome only**. Other apps on the computer are not affected.
+TabRay runs your VLESS, VMess, Trojan and Shadowsocks configs for **Chrome only**. Every other app on the computer keeps its normal connection, and each site gets its own VPN switch, right from the tab you are on.
 
-**Features:** share links, base64 bodies, full Xray JSON and subscription URLs · TCP / WS / gRPC / HTTPUpgrade / XHTTP / mKCP with TLS or Reality · per-site VPN switch from the current tab, or an "only these sites" mode · TCP ping and a real delay test through the tunnel · WebRTC protection, remote DNS and a kill switch · exit IP, uptime, Xray log · auto-reconnect, fragment, mux · Persian and English UI.
+### ✨ Features
 
-**How it works.** A Chrome extension cannot open raw sockets, so it cannot speak these protocols itself. TabRay is two parts: the extension (`extension/`), and a small native-messaging helper (`host/`, Go, no dependencies) that Chrome starts on demand. The helper runs Xray-core on a loopback SOCKS5 port and the extension points Chrome's proxy (a PAC script) at it. When Chrome exits, Xray stops.
+| | |
+|---|---|
+| 🔗 **Any config** | `vless://` `vmess://` `trojan://` `ss://` links, several at once, base64 bodies, full Xray JSON, subscription URLs |
+| 🧩 **Transports** | TCP, WebSocket, gRPC, HTTPUpgrade, XHTTP, mKCP with TLS or Reality |
+| 🎯 **Per-site switch** | Turn the VPN off or on for the current site, or use "only these sites" mode |
+| ⚡ **Ping and real delay** | TCP ping and a real delay test through the tunnel, for one config or all, with sorting |
+| 🛡️ **Leak protection** | WebRTC protection, DNS through the tunnel, kill switch |
+| 🔄 **Resilient** | Auto-reconnect, fragment, mux |
+| 🌍 **UI** | Persian and English, dark and light, exit IP and uptime |
 
-**Install.**
+### 🚀 Install
 
 1. Download the zip for your system from [Releases](../../releases) and unpack it.
-2. Run `install.bat` (Windows) or `./install.sh` (macOS, Linux). It installs the helper for the current user, registers it with Chrome, and downloads Xray-core from its official GitHub releases. If the download fails, put the Xray zip next to the installer and run it again.
-3. Open `chrome://extensions`, turn on Developer mode, choose "Load unpacked" and select the `extension` folder.
+2. Run `install.bat` (Windows) or `./install.sh` (macOS, Linux). No admin rights needed. It registers the helper with Chrome and downloads Xray-core from its [official releases](https://github.com/XTLS/Xray-core/releases). If the download fails, put the Xray zip next to the installer and run it again.
+3. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
 
-**Per-site, not per-tab.** Chrome has no per-tab proxy setting; rules are matched by host name. Turning the VPN off for `example.com` applies in every tab, and requests that page makes to other domains still use the VPN.
+### 🧠 How it works
 
-**Leak protection.** WebRTC is limited to the proxy (`disable_non_proxied_udp`). Host names are handed to SOCKS5 unresolved, so DNS happens at the server. The PAC script has no direct fallback, so when the tunnel is down requests fail instead of leaving with your real IP. Sites you bypass see your real IP by design, the local SOCKS port has no password, and the config's own server address is resolved by your system DNS.
+A Chrome extension cannot open raw sockets, so it cannot speak these protocols itself. TabRay is two parts: the extension, and a small native-messaging helper (`host/`, Go, no dependencies) that Chrome starts on demand. The helper runs Xray-core on a loopback SOCKS5 port, and the extension points Chrome's proxy at it with a PAC script. When Chrome exits, Xray stops.
 
-**Layout.**
+### 🎯 Per-site, not per-tab
+
+Chrome has no per-tab proxy setting; rules match by host name. Turning the VPN off for `example.com` applies in every tab, and requests that page makes to other domains still use the VPN.
+
+### 🛡️ Leak protection
+
+| Leak path | What TabRay does |
+|---|---|
+| WebRTC | `disable_non_proxied_udp`: no direct UDP |
+| DNS | Host names go to SOCKS5 unresolved; the server resolves them |
+| Tunnel drop | The PAC script has no direct fallback, so requests fail until the tunnel is back |
+| Browser start | Traffic stays blocked until the tunnel is up |
+
+Limits: sites you bypass see your real IP; the local SOCKS port has no password; the config's own server address is resolved by your system DNS.
+
+### 📁 Layout
 
 ```
-extension/   MV3 extension (background service worker, popup, parser, PAC)
+extension/   MV3 extension (service worker, popup, parser, PAC)
 host/        native messaging host (runs Xray, ping tests, installer)
 packaging/   install / uninstall scripts shipped in the release zips
 tests/       unit tests, host protocol test, end-to-end Chrome test
 scripts/     build.sh
 ```
 
-License: MIT. Vazirmatn font: OFL 1.1. Xray-core is a separate MPL-2.0 project.
+### 📜 License
+
+MIT. The bundled Vazirmatn font is under OFL 1.1. Xray-core is a separate MPL-2.0 project that the installer downloads; it is not part of this repository.
