@@ -43,20 +43,23 @@ TabRay کانفیگ‌های VLESS، VMess، Trojan و Shadowsocks را می‌�
 
 ### 🚀 نصب در سه قدم
 
-**۱. دانلود.** از صفحه‌ی [Releases](../../releases) فایل سیستم خودتان را بگیرید و از حالت فشرده خارج کنید.
+**۱. دانلود.** فایل سیستم خودتان را بگیرید و از حالت فشرده خارج کنید.
 
-| سیستم | فایل |
+| سیستم | دانلود |
 |---|---|
-| ویندوز | `TabRay-windows-amd64.zip` |
-| مک (اپل سیلیکون) | `TabRay-darwin-arm64.zip` |
-| مک (اینتل) | `TabRay-darwin-amd64.zip` |
-| لینوکس | `TabRay-linux-amd64.zip` |
+| ویندوز | [`TabRay-windows-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-windows-amd64.zip) |
+| مک (اپل سیلیکون) | [`TabRay-darwin-arm64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-arm64.zip) |
+| مک (اینتل) | [`TabRay-darwin-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-amd64.zip) |
+| لینوکس | [`TabRay-linux-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-amd64.zip) |
+| فقط اکستنشن | [`TabRay-extension-1.0.0.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension-1.0.0.zip) |
+
+هر بسته‌ی سیستم‌عامل هم پوشه‌ی `extension` را دارد و هم برنامه‌ی کمکی و نصب‌کننده را. فایل «فقط اکستنشن» برای وقتی است که برنامه‌ی کمکی را قبلاً نصب کرده‌اید.
 
 **۲. برنامه‌ی کمکی.** در ویندوز روی `install.bat` دوبار کلیک کنید؛ در مک و لینوکس `./install.sh` را در ترمینال اجرا کنید. به دسترسی ادمین نیاز ندارد.
 
 > نصب‌کننده Xray-core را از [صفحه‌ی رسمی‌اش](https://github.com/XTLS/Xray-core/releases) دانلود می‌کند. اگر دانلود نشد، فایل zip هسته (مثلاً `Xray-windows-64.zip`) را کنار نصب‌کننده بگذارید و دوباره اجرا کنید.
 
-**۳. اکستنشن.** به `chrome://extensions` بروید، **Developer mode** را روشن کنید، **Load unpacked** را بزنید و پوشه‌ی `extension` را انتخاب کنید.
+**۳. اکستنشن.** به `chrome://extensions` بروید، **Developer mode** را روشن کنید، **Load unpacked** را بزنید و پوشه‌ی `extension` را انتخاب کنید. (پوشه‌ی `extension` داخل همان بسته‌ای است که باز کردید.)
 
 حالا روی آیکون TabRay بزنید، با **+** کانفیگ اضافه کنید و دکمه‌ی اتصال را بزنید.
 
@@ -152,7 +155,7 @@ TabRay runs your VLESS, VMess, Trojan and Shadowsocks configs for **Chrome only*
 
 ### 🚀 Install
 
-1. Download the zip for your system from [Releases](../../releases) and unpack it.
+1. Download the zip for your system and unpack it: [Windows](https://github.com/naykony/TabRay/raw/main/download/TabRay-windows-amd64.zip) · [macOS Apple silicon](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-arm64.zip) · [macOS Intel](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-amd64.zip) · [Linux](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-amd64.zip) · [extension only](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension-1.0.0.zip). Each system package contains the `extension` folder, the helper and the installer.
 2. Run `install.bat` (Windows) or `./install.sh` (macOS, Linux). No admin rights needed. It registers the helper with Chrome and downloads Xray-core from its [official releases](https://github.com/XTLS/Xray-core/releases). If the download fails, put the Xray zip next to the installer and run it again.
 3. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
 
@@ -180,7 +183,8 @@ Limits: sites you bypass see your real IP; the local SOCKS port has no password;
 ```
 extension/   MV3 extension (service worker, popup, parser, PAC)
 host/        native messaging host (runs Xray, ping tests, installer)
-packaging/   install / uninstall scripts shipped in the release zips
+packaging/   install / uninstall scripts shipped in the packages
+download/    ready-made packages (built by scripts/build.sh)
 tests/       unit tests, host protocol test, end-to-end Chrome test
 scripts/     build.sh
 ```
