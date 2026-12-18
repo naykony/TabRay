@@ -157,8 +157,15 @@
   <div class="scroll pad">
     <p class="lead" data-i18n="setupLead"></p>
     <ol class="steps">
-      <li><b data-i18n="setup1"></b><small data-i18n="setup1D"></small></li>
-      <li><b data-i18n="setup2"></b><small data-i18n="setup2D"></small></li>
+      <li><b id="setup1"></b><small id="setup1D"></small>
+        <div class="step-action" id="setup-win" hidden><a class="btn primary" id="setup-dl" target="_blank" rel="noopener"></a></div>
+      </li>
+      <li><b id="setup2"></b><small id="setup2D"></small>
+        <div class="step-action" id="setup-nix" hidden>
+          <code id="setup-cmd" class="ltr"></code>
+          <button class="btn ghost" id="setup-copy"><svg><use href="#i-copy"/></svg><span data-i18n="copyCmd"></span></button>
+        </div>
+      </li>
       <li><b data-i18n="setup3"></b><small data-i18n="setup3D"></small></li>
     </ol>
     <div class="row"><button class="btn primary" id="setup-check" data-i18n="recheck"></button></div>

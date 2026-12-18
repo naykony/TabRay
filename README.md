@@ -41,29 +41,37 @@ TabRay کانفیگ‌های VLESS، VMess، Trojan و Shadowsocks را می‌�
 | 🔄 **پایدار** | اتصال دوباره‌ی خودکار، Fragment، Mux |
 | 🌍 **رابط** | فارسی و انگلیسی، تم تیره و روشن، نمایش IP خروجی و زمان اتصال |
 
-### 🚀 نصب در سه قدم
+### 🚀 نصب در دو قدم
 
-**۱. دانلود.** فایل سیستم خودتان را بگیرید و از حالت فشرده خارج کنید.
+**۱. اکستنشن را به کروم اضافه کنید.** [`TabRay-extension.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension.zip) را دانلود و از حالت فشرده خارج کنید. به `chrome://extensions` بروید، **Developer mode** را روشن کنید، **Load unpacked** را بزنید و پوشه‌ی بازشده را انتخاب کنید.
 
-| سیستم | دانلود |
-|---|---|
-| ویندوز | [`TabRay-windows-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-windows-amd64.zip) |
-| مک (اپل سیلیکون) | [`TabRay-darwin-arm64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-arm64.zip) |
-| مک (اینتل) | [`TabRay-darwin-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-amd64.zip) |
-| لینوکس | [`TabRay-linux-amd64.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-amd64.zip) |
-| فقط اکستنشن | [`TabRay-extension-1.0.0.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension-1.0.0.zip) |
+**۲. روی آیکون TabRay بزنید.** بار اول خودش راهنمای نصب برنامه‌ی کمکی را نشان می‌دهد و بعد از نصب، بدون بستن کروم آن را تشخیص می‌دهد:
 
-هر بسته‌ی سیستم‌عامل هم پوشه‌ی `extension` را دارد و هم برنامه‌ی کمکی و نصب‌کننده را. فایل «فقط اکستنشن» برای وقتی است که برنامه‌ی کمکی را قبلاً نصب کرده‌اید.
+- **ویندوز:** دکمه‌ی «دانلود نصب‌کننده» را بزنید و فایل [`TabRay-Setup-windows-x64.exe`](https://github.com/naykony/TabRay/raw/main/download/TabRay-Setup-windows-x64.exe) را اجرا کنید. فایل امضای دیجیتال ندارد، پس ویندوز احتمالاً هشدار می‌دهد: **More info** و بعد **Run anyway**.
+- **مک و لینوکس:** این یک خط را در ترمینال اجرا کنید:
 
-**۲. برنامه‌ی کمکی.** در ویندوز روی `install.bat` دوبار کلیک کنید؛ در مک و لینوکس `./install.sh` را در ترمینال اجرا کنید. به دسترسی ادمین نیاز ندارد.
+</div>
 
-> نصب‌کننده Xray-core را از [صفحه‌ی رسمی‌اش](https://github.com/XTLS/Xray-core/releases) دانلود می‌کند. اگر دانلود نشد، فایل zip هسته (مثلاً `Xray-windows-64.zip`) را کنار نصب‌کننده بگذارید و دوباره اجرا کنید.
+```sh
+curl -fsSL https://github.com/naykony/TabRay/raw/main/download/get.sh | sh
+```
 
-**۳. اکستنشن.** به `chrome://extensions` بروید، **Developer mode** را روشن کنید، **Load unpacked** را بزنید و پوشه‌ی `extension` را انتخاب کنید. (پوشه‌ی `extension` داخل همان بسته‌ای است که باز کردید.)
+<div dir="rtl">
 
-حالا روی آیکون TabRay بزنید، با **+** کانفیگ اضافه کنید و دکمه‌ی اتصال را بزنید.
+نصب به دسترسی ادمین نیاز ندارد. نصب‌کننده Xray-core را از [صفحه‌ی رسمی‌اش](https://github.com/XTLS/Xray-core/releases) دانلود می‌کند.
 
-<div align="center"><img src="docs/screenshot-add.png" width="270" alt="افزودن کانفیگ"></div>
+حالا با **+** کانفیگ خودتان را اضافه کنید و دکمه‌ی اتصال را بزنید.
+
+<div align="center"><img src="docs/screenshot-setup.png" width="270" alt="راهنمای نصب داخل اکستنشن"> <img src="docs/screenshot-add.png" width="270" alt="افزودن کانفیگ"></div>
+
+<details>
+<summary>نصب دستی (اگر دانلود خودکار کار نکرد)</summary>
+
+بسته‌ی کامل سیستم خودتان را بگیرید: [ویندوز](https://github.com/naykony/TabRay/raw/main/download/TabRay-windows-amd64.zip) · [مک اپل سیلیکون](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-arm64.zip) · [مک اینتل](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-amd64.zip) · [لینوکس x64](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-amd64.zip) · [لینوکس ARM](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-arm64.zip)
+
+داخل هر بسته پوشه‌ی `extension`، برنامه‌ی کمکی و `install.bat` یا `install.sh` هست. اگر Xray-core دانلود نشد، فایل zip هسته (مثلاً `Xray-windows-64.zip`) را کنار نصب‌کننده بگذارید و دوباره اجرا کنید.
+
+</details>
 
 ### 🧠 چطور کار می‌کند
 
@@ -155,9 +163,12 @@ TabRay runs your VLESS, VMess, Trojan and Shadowsocks configs for **Chrome only*
 
 ### 🚀 Install
 
-1. Download the zip for your system and unpack it: [Windows](https://github.com/naykony/TabRay/raw/main/download/TabRay-windows-amd64.zip) · [macOS Apple silicon](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-arm64.zip) · [macOS Intel](https://github.com/naykony/TabRay/raw/main/download/TabRay-darwin-amd64.zip) · [Linux](https://github.com/naykony/TabRay/raw/main/download/TabRay-linux-amd64.zip) · [extension only](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension-1.0.0.zip). Each system package contains the `extension` folder, the helper and the installer.
-2. Run `install.bat` (Windows) or `./install.sh` (macOS, Linux). No admin rights needed. It registers the helper with Chrome and downloads Xray-core from its [official releases](https://github.com/XTLS/Xray-core/releases). If the download fails, put the Xray zip next to the installer and run it again.
-3. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
+1. **Add the extension.** Download [`TabRay-extension.zip`](https://github.com/naykony/TabRay/raw/main/download/TabRay-extension.zip) and unpack it. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the unpacked folder.
+2. **Click the TabRay icon.** On first run it shows how to install the helper, and it notices the install without a Chrome restart.
+   - **Windows:** press "Download installer" and run [`TabRay-Setup-windows-x64.exe`](https://github.com/naykony/TabRay/raw/main/download/TabRay-Setup-windows-x64.exe). The file is not code-signed, so Windows will probably warn: **More info**, then **Run anyway**.
+   - **macOS and Linux:** run `curl -fsSL https://github.com/naykony/TabRay/raw/main/download/get.sh | sh` in a terminal.
+
+No admin rights needed. The installer downloads Xray-core from its [official releases](https://github.com/XTLS/Xray-core/releases). Full packages for a manual install are in [`download/`](download).
 
 ### 🧠 How it works
 
@@ -184,7 +195,7 @@ Limits: sites you bypass see your real IP; the local SOCKS port has no password;
 extension/   MV3 extension (service worker, popup, parser, PAC)
 host/        native messaging host (runs Xray, ping tests, installer)
 packaging/   install / uninstall scripts shipped in the packages
-download/    ready-made packages (built by scripts/build.sh)
+download/    ready-made files (refreshed by scripts/publish.sh)
 tests/       unit tests, host protocol test, end-to-end Chrome test
 scripts/     build.sh
 ```

@@ -8,6 +8,9 @@ let lang = 'fa';
 let filter = '';
 let sortByPing = localStorage.getItem('sortByPing') === '1';
 let view = 'main';
+let platform = { os: 'win', arch: 'x86-64' };
+let setupPoll = 0;
+const DOWNLOAD = 'https://github.com/naykony/TabRay/raw/main/download/';
 
 // ------------------------------------------------------------ helpers
 
@@ -323,7 +326,32 @@ function show(name) {
   for (const v of ['main', 'add', 'settings', 'setup']) $('view-' + v).hidden = v !== name;
   if (name === 'settings') fillSettings();
   if (name === 'add') { $('add-msg').hidden = true; $('add-text').focus(); }
-  if (name === 'setup') $('setup-msg').hidden = true;
+  clearInterval(setupPoll);
+  if (name === 'setup') {
+    renderSetup();
+    // notice the helper as soon as the installer has finished
+    setupPoll = setInterval(() => {
+      if (!(st.host.state === 'ok' && st.host.xray)) send('probeHost').catch(() => {});
+    }, 3000);
+  }
+}
+
+function renderSetup() {
+  const win = platform.os === 'win';
+  $('setup1').textContent = t(win ? 'setup1Win' : 'setup1Nix');
+  $('setup1D').textContent = t(win ? 'setup1WinD' : 'setup1NixD');
+  $('setup2').textContent = t(win ? 'setup2Win' : 'setup2Nix');
+  $('setup2D').textContent = t(win ? 'setup2WinD' : 'setup2NixD');
+  $('setup-win').hidden = !win;
+  $('setup-nix').hidden = win;
+  $('setup-dl').textContent = t('setupDl');
+  $('setup-dl').href = DOWNLOAD + 'TabRay-Setup-windows-x64.exe';
+  $('setup-cmd').textContent = `curl -fsSL ${DOWNLOAD}get.sh | sh`;
+  const m = $('setup-msg');
+  m.hidden = false;
+  if (st.host.state === 'ok' && st.host.xray) { m.className = 'msg'; m.textContent = t('setupOk'); }
+  else if (st.host.state === 'ok') { m.className = 'msg bad'; m.textContent = t('setupNoXray'); }
+  else { m.className = 'waiting'; m.textContent = t('setupWaiting'); }
 }
 
 function render() {
@@ -333,6 +361,15 @@ function render() {
   renderSite();
   renderList();
   if (view === 'settings') renderCore();
+  if (view === 'setup') {
+    const was = $('setup-msg').className;
+    renderSetup();
+    if (st.host.state === 'ok' && st.host.xray && was === 'waiting') setTimeout(() => { if (view === 'setup') show('main'); }, 1400);
+  } else if (view === 'main' && st.host.state === 'missing' && !localStorage.getItem('setupShown')) {
+    // first run without the helper: go straight to the install steps
+    localStorage.setItem('setupShown', '1');
+    show('setup');
+  }
 }
 
 // ------------------------------------------------------------ events
@@ -456,13 +493,10 @@ function wire() {
   });
 
   // setup
-  $('setup-check').addEventListener('click', async () => {
-    try {
-      const r = await send('probeHost');
-      if (r.host.state === 'ok' && r.host.xray) msg('setup-msg', t('setupOk'));
-      else if (r.host.state === 'ok') msg('setup-msg', t('setupNoXray'), true);
-      else msg('setup-msg', t('setupNo'), true);
-    } catch (e) { msg('setup-msg', errText(e), true); }
+  $('setup-check').addEventListener('click', () => send('probeHost').catch(fail));
+  $('setup-copy').addEventListener('click', async () => {
+    await navigator.clipboard.writeText($('setup-cmd').textContent);
+    toast(t('copied'));
   });
 }
 
@@ -481,6 +515,7 @@ chrome.runtime.onMessage.addListener((m) => {
 
 async function start() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  platform = await chrome.runtime.getPlatformInfo();
   st = (await send('getState')).state;
   wire();
   render();

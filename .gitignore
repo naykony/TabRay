@@ -5,3 +5,4 @@ node_modules/
 host/tabray-host
 tests/mockxray/mockxray
 .DS_Store
+!download/*.exe
